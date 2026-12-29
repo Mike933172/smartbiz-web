@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SmartBiz</title>
+    <style>
+      :root {
+        --bg: #eef2f9;
+        --cd: #fff;
+        --ink: #0b1630;
+        --mut: #5b6784;
+        --bd: #d9e0ee;
+        --g: #10b981;
+        --gt: #047857;
+        --r: #e11d48;
+        --at: #b45309;
+        --in: #f3f6fb;
+        color-scheme: light dark;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #060d24;
+          --cd: #101a3a;
+          --ink: #eaf0ff;
+          --mut: #93a3cc;
+          --bd: #22305c;
+          --gt: #22e08a;
+          --r: #ff6b87;
+          --at: #ffb020;
+          --in: #0a1230;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #060d24;
+        --cd: #101a3a;
+        --ink: #eaf0ff;
+        --mut: #93a3cc;
+        --bd: #22305c;
+        --gt: #22e08a;
+        --r: #ff6b87;
+        --at: #ffb020;
+        --in: #0a1230;
+        color-scheme: dark;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.4 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      #app {
+        height: 100%;
+        max-width: 480px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+      }
+      main {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      h3 {
+        margin: 14px 0 8px;
+        font-size: 14px;
+        color: var(--mut);
+      }
+      small,
+      .mut {
+        color: var(--mut);
+        font-size: 12px;
+        display: block;
+      }
+      .mut {
+        font-size: 13px;
+      }
+      .c {
+        text-align: center;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .sp {
+        flex: 1;
+        min-width: 0;
+      }
+      .hd {
+        margin-bottom: 12px;
+      }
+      .card {
+        background: var(--cd);
+        border: 1px solid var(--bd);
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 10px;
+      }
+      .hero {
+        background: linear-gradient(135deg, #0f2f6b, #0a7a52);
+        color: #fff;
+        border: 0;
+      }
+      .hero small {
+        color: #ffffffbb;
+      }
+      .g3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 12px 0;
+      }
+      .tile {
+        border: 0;
+        border-radius: 16px;
+        padding: 14px;
+        color: #fff;
+        text-align: left;
+        min-height: 84px;
+      }
+      .tile b {
+        display: block;
+        font-size: 16px;
+      }
+      .tile small {
+        color: #ffffffd0;
+      }
+      .tile i {
+        font-style: normal;
+        font-size: 22px;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        background: var(--g);
+        color: #03150b;
+        border: 0;
+        border-radius: 12px;
+        padding: 13px;
+        font-weight: 700;
+      }
+      .btn.o {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--bd);
+      }
+      .btn.r {
+        background: var(--r);
+        color: #fff;
+      }
+      .btn:disabled {
+        opacity: 0.4;
+      }
+      .mt {
+        margin-top: 8px;
+      }
+      .sm {
+        background: var(--in);
+        border: 1px solid var(--bd);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-weight: 600;
+      }
+      .chip {
+        background: var(--in);
+        border: 1px solid var(--bd);
+        border-radius: 99px;
+        padding: 6px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .chip.on,
+      .seg .on {
+        background: var(--g);
+        color: #03150b;
+        border-color: var(--g);
+        font-weight: 700;
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: 10px 0;
+      }
+      .chips.w {
+        flex-wrap: wrap;
+      }
+      .seg {
+        display: flex;
+        gap: 4px;
+        background: var(--in);
+        border-radius: 12px;
+        padding: 3px;
+        margin: 10px 0;
+      }
+      .seg button {
+        flex: 1;
+        border: 0;
+        background: none;
+        border-radius: 10px;
+        padding: 8px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        background: var(--in);
+        color: var(--ink);
+        border: 1px solid var(--bd);
+        border-radius: 12px;
+        padding: 11px;
+        font: inherit;
+        margin: 4px 0 10px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--mut);
+      }
+      .inl {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .inl .sm {
+        margin-bottom: 6px;
+      }
+      .em {
+        font-size: 26px;
+        width: 40px;
+        text-align: center;
+      }
+      .av {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--g);
+        color: #03150b;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .q {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        border: 1px solid var(--bd);
+        background: var(--in);
+      }
+      .ln {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--bd);
+      }
+      .neg {
+        color: var(--r);
+      }
+      .pos {
+        color: var(--gt);
+      }
+      .hero .pos,
+      .hero .neg {
+        color: #fff;
+      }
+      .bg {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 99px;
+        display: inline-block;
+      }
+      .bg.g {
+        color: var(--gt);
+        background: #10b9812e;
+      }
+      .bg.a {
+        color: var(--at);
+        background: #f59e0b2e;
+      }
+      .bg.r {
+        color: var(--r);
+        background: #e11d4824;
+      }
+      nav {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: var(--cd);
+        border-top: 1px solid var(--bd);
+        padding: 6px 4px;
+      }
+      nav button {
+        flex: 1;
+        border: 0;
+        background: none;
+        color: var(--mut);
+        padding: 4px;
+      }
+      nav button b {
+        display: block;
+        font-size: 20px;
+      }
+      nav button small {
+        font-size: 10px;
+        color: inherit;
+      }
+      nav .on {
+        color: var(--gt);
+      }
+      nav .fab {
+        flex: 0 0 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--g);
+        color: #03150b;
+        font-size: 24px;
+        margin: -22px 6px 0;
+        box-shadow: 0 4px 14px #10b98166;
+      }
+      .bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 130px;
+      }
+      .bars div {
+        flex: 1;
+        text-align: center;
+        font-size: 11px;
+        color: var(--mut);
+      }
+      .bars i {
+        display: block;
+        background: var(--g);
+        border-radius: 6px 6px 0 0;
+        min-height: 2px;
+        margin-bottom: 4px;
+      }
+      .pb {
+        height: 6px;
+        border-radius: 9px;
+        background: var(--in);
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .pb i {
+        display: block;
+        height: 100%;
+        background: var(--g);
+      }
+      #modal {
+        position: fixed;
+        inset: 0;
+        background: #0008;
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+        z-index: 5;
+      }
+      .sheet {
+        background: var(--cd);
+        width: 100%;
+        max-width: 480px;
+        border-radius: 22px 22px 0 0;
+        padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+        max-height: 92%;
+        overflow: auto;
+      }
+      .sheet h2 {
+        margin-bottom: 10px;
+      }
+      .err {
+        color: var(--r);
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+      #scn {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        display: none;
+        flex-direction: column;
+        z-index: 9;
+        color: #fff;
+      }
+      #scn video {
+        flex: 1;
+        min-height: 0;
+        object-fit: cover;
+        width: 100%;
+      }
+      .fr {
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        top: 22%;
+        height: 26%;
+        border: 3px solid var(--g);
+        border-radius: 14px;
+        pointer-events: none;
+      }
+      .scbar {
+        padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+        background: #0a1230;
+      }
+      .scbar .btn.o {
+        color: #fff;
+        border-color: #ffffff44;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 90px;
+        transform: translateX(-50%);
+        background: #111c;
+        color: #fff;
+        padding: 9px 16px;
+        border-radius: 99px;
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.2s;
+        z-index: 20;
+        font-size: 13px;
+      }
+      .rc {
+        background: #fff;
+        color: #111;
+        border-radius: 12px;
+        padding: 14px;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .rc small {
+        color: #555;
+      }
+      .rc .tot {
+        border-top: 1px dashed #999;
+        margin-top: 8px;
+        padding-top: 8px;
+        font-weight: 800;
+      }
+      .ok {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--g);
+        color: #03150b;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 6px;
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .auth {
+        max-width: 380px;
+        margin: auto;
+        padding: 30px 22px;
+        height: 100%;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .logo {
+        font-size: 44px;
+        text-align: center;
+      }
+      .auth h1 {
+        text-align: center;
+        font-size: 32px;
+      }
+      .auth h1 span {
+        color: var(--gt);
+      }
+      .auth > p {
+        text-align: center;
+        margin: 6px 0 18px;
+      }
+      @media print {
+        #app {
+          display: none;
+        }
+        .sheet .btn {
+          display: none;
+        }
+        #modal {
+          position: static;
+          background: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="modal"></div>
+    <div id="scn"></div>
+    <div id="toast"></div>
+    <script>
+      const E = (i) => document.getElementById(i),
+        K = "smartbiz.v1",
+        mem = {};
+      let S,
+        view = "home",
+        cart = [],
+        auth = false,
+        filt = "All",
+        per = 7,
+        pm = "Cash",
+        pc = "",
+        pp = "",
+        rc = "",
+        q = "",
+        ff,
+        fcb,
+        fdel,
+        stream,
+        tmr,
+        scb;
+      const ls = {
+        get(k) {
+          try {
+            return localStorage.getItem(k);
+          } catch (e) {
+            return mem[k] || null;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(k, v);
+          } catch (e) {
+            mem[k] = v;
+          }
+        },
+      };
+      const uid = () => Math.random().toString(36).slice(2, 9),
+        r2 = (x) => Math.round(x * 100) / 100,
+        sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+      const m = (n) => S.cur + (+n || 0).toFixed(2),
+        day = (t) => new Date(t).toDateString(),
+        fd = (t) =>
+          new Date(t).toLocaleDateString(undefined, {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+          });
+      const gp = (i) => S.products.find((x) => x.id === i),
+        gc = (i) => S.customers.find((x) => x.id === i),
+        gs = (i) => S.suppliers.find((x) => x.id === i),
+        byBc = (c) => S.products.find((p) => p.bc && p.bc === c);
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const gm = (s) => sum(s.items, (i) => i.qty * (i.price - i.cost)),
+        save = () => ls.set(K, JSON.stringify(S)),
+        hd = (t, r = "") => `<div class="row hd"><h1 class="sp">${t}</h1>${r}</div>`;
+      const show = (h) => {
+          E("modal").innerHTML = h;
+          E("modal").style.display = "flex";
+        },
+        cm = () => {
+          E("modal").style.display = "none";
+          E("modal").innerHTML = "";
+        },
+        er = (t) => (E("err").textContent = t);
+      const toast = (t) => {
+        const x = E("toast");
+        x.textContent = t;
+        x.style.opacity = 1;
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => (x.style.opacity = 0), 2200);
+      };
+      const total = () => sum(cart, (c) => c.qty * gp(c.pid).price),
+        st = (p) =>
+          p.stock <= 0
+            ? ["r", "Out of stock"]
+            : p.stock <= p.min
+              ? ["a", "Low stock"]
+              : ["g", "In stock"];
+      function seed() {
+        const p = (n, b, pr, c, s, e, mn = 10) => ({
+            id: uid(),
+            name: n,
+            bc: b,
+            price: pr,
+            cost: c,
+            stock: s,
+            min: mn,
+            e,
+          }),
+          ps = [
+            p("Coca Cola 50cl", "123456789012", 0.7, 0.45, 120, "🥤"),
+            p("Sprite 50cl", "987654321098", 0.65, 0.4, 80, "🍋"),
+            p("Fanta 50cl", "456789012345", 0.6, 0.38, 6, "🍊"),
+            p("Water 1.5L", "321098765432", 0.5, 0.3, 60, "💧"),
+            p("Chips (Small)", "678901234567", 1.2, 0.8, 45, "🍟"),
+            p("Biscuits", "111222333444", 0.9, 0.55, 3, "🍪", 5),
+          ];
+        const d = {
+          n: 1,
+          cur: "$",
+          biz: "My Business",
+          user: null,
+          products: ps,
+          customers: [
+            { id: uid(), name: "John Doe", phone: "+237 6 123 4567", debt: 12.5 },
+            { id: uid(), name: "Sarah M. N.", phone: "+237 6 987 6543", debt: 0 },
+          ],
+          suppliers: [
+            { id: uid(), name: "K2 Distributors", phone: "+237 6 222 3333", owed: 0 },
+            { id: uid(), name: "Global Foods Ltd", phone: "+237 6 444 5555", owed: 35 },
+          ],
+          sales: [],
+          exp: [{ id: uid(), d: Date.now() - 864e5, cat: "Transport", amt: 12, note: "" }],
+          buys: [],
+          pays: [],
+        };
+        for (let i = 6; i >= 0; i--) {
+          const it = [0, 1, 3].map((j) => ({
+              pid: ps[j].id,
+              name: ps[j].name,
+              qty: 2 + ((i + j) % 4),
+              price: ps[j].price,
+              cost: ps[j].cost,
+            })),
+            t = r2(sum(it, (x) => x.qty * x.price));
+          d.sales.push({
+            id: "SB" + String(d.n++).padStart(6, "0"),
+            d: Date.now() - i * 864e5 - 36e5,
+            items: it,
+            total: t,
+            paid: t,
+            method: "Cash",
+          });
+        }
+        return d;
+      }
+      async function sha(p) {
+        try {
+          const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(p));
+          return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+        } catch (e) {
+          return btoa(p);
+        }
+      }
+      function loginView() {
+        const nu = !S.user;
+        return `<div class="auth"><div class="logo">📈</div><h1>Smart<span>Biz</span></h1><p class="mut">${nu ? "Create your business account" : "Welcome back! Sign in to continue"}</p>${nu ? '<label>Business name<input id="lb"></label>' : ""}<label>Email<input id="le" type="email" placeholder="you@example.com"></label><label>Password<input id="lp" type="password" onkeydown="event.key==='Enter'&&login()"></label><p id="lerr" class="err"></p><button class="btn" onclick="login()">${nu ? "Create account" : "Sign in"}</button><p class="mut c" style="margin-top:14px">Your data is stored privately on this device.</p></div>`;
+      }
+      async function login() {
+        const nu = !S.user,
+          e = E("le").value.trim(),
+          p = E("lp").value;
+        if (!e || p.length < 4)
+          return (E("lerr").textContent = "Enter an email and a password of 4+ characters");
+        const h = await sha(p);
+        if (nu) {
+          S.biz = E("lb").value.trim() || "My Business";
+          S.user = { e, h };
+          save();
+        } else if (S.user.e !== e || S.user.h !== h)
+          return (E("lerr").textContent = "Wrong email or password");
+        auth = true;
+        ls.set("sb_ok", "1");
+        render();
+      }
+      function logout() {
+        ls.set("sb_ok", "0");
+        auth = false;
+        render();
+      }
+      function go(v, f) {
+        view = v;
+        q = "";
+        if (v === "inv") filt = f || "All";
+        render();
+      }
+      const nav = () =>
+        `<nav>${[["home", "🏠", "Home"], ["inv", "📦", "Stock"], ["sale"], ["cus", "👥", "Debts"], ["more", "☰", "More"]].map(([v, i, l]) => (v === "sale" ? `<button class="fab" onclick="go('sale');scanSale()">📷</button>` : `<button class="${view === v || (v === "more" && ["sup", "exp", "rep"].includes(view)) ? "on" : ""}" onclick="go('${v}')"><b>${i}</b><small>${l}</small></button>`)).join("")}</nav>`;
+      function render() {
+        const a = E("app");
+        if (!auth) {
+          a.innerHTML = loginView();
+          return;
+        }
+        a.innerHTML = `<main>${{ home, inv, sale, cus, sup, exp, rep, more }[view]()}</main>${nav()}`;
+      }
+      const T = [
+        ["inv", "📦", "Inventory", "Stock & barcode", "#2563eb,#1d4ed8"],
+        ["sale", "🛒", "Sales", "Make a sale", "#10b981,#059669"],
+        ["sup", "🛍️", "Suppliers", "Buy stock", "#f97316,#ea580c"],
+        ["cus", "👥", "Customers", "Debts & clients", "#ec4899,#db2777"],
+        ["exp", "🧾", "Expenses", "Track costs", "#8b5cf6,#7c3aed"],
+        ["rep", "📊", "Reports", "Profit & loss", "#475569,#334155"],
+      ];
+      function home() {
+        const t0 = day(Date.now()),
+          ts = S.sales.filter((s) => day(s.d) === t0),
+          h = new Date().getHours(),
+          lw = S.products.filter((p) => p.stock <= p.min),
+          rev = sum(ts, (s) => s.total),
+          buy = sum(
+            S.buys.filter((b) => day(b.d) === t0),
+            (b) => b.qty * b.cost,
+          ),
+          pf =
+            sum(ts, gm) -
+            sum(
+              S.exp.filter((e) => day(e.d) === t0),
+              (e) => e.amt,
+            );
+        return `<div class="row"><div class="sp"><small>Good ${h < 12 ? "morning" : h < 18 ? "afternoon" : "evening"},</small><h1>${esc(S.biz)}</h1></div>${lw.length ? `<button class="sm" onclick="go('inv','Low')">🔔 ${lw.length}</button>` : ""}</div>
+<div class="card hero" style="margin-top:12px"><small>Today’s overview</small><div class="g3"><div><small>Sales</small><h2>${m(rev)}</h2></div><div><small>Purchases</small><h2>${m(buy)}</h2></div><div><small>Profit</small><h2>${m(pf)}</h2></div></div></div>
+<div class="tiles">${T.map((t) => `<button class="tile" style="background:linear-gradient(135deg,${t[4]})" onclick="go('${t[0]}')"><i>${t[1]}</i><b>${t[2]}</b><small>${t[3]}</small></button>`).join("")}</div>
+<div class="g2"><div class="card" onclick="go('cus')"><small>Customers owe you</small><h2 class="neg">${m(sum(S.customers, (c) => c.debt))}</h2></div><div class="card" onclick="go('sup')"><small>You owe suppliers</small><h2>${m(sum(S.suppliers, (c) => c.owed))}</h2></div></div>
+${
+  lw.length
+    ? "<h3>Low stock</h3>" +
+      lw
+        .slice(0, 3)
+        .map(
+          (p) =>
+            `<div class="card row"><span class="em">${p.e}</span><b class="sp">${esc(p.name)}</b><span class="bg ${st(p)[0]}">${p.stock} left</span></div>`,
+        )
+        .join("")
+    : ""
+}`;
+      }
+      function invList() {
+        const l = S.products.filter(
+          (p) =>
+            (filt === "All" ||
+              (filt === "In Stock" && p.stock > p.min) ||
+              (filt === "Low" && p.stock <= p.min && p.stock > 0) ||
+              (filt === "Out" && p.stock <= 0)) &&
+            (p.name + " " + p.bc).toLowerCase().includes(q.toLowerCase()),
+        );
+        return l.length
+          ? l
+              .map((p) => {
+                const s = st(p);
+                return `<div class="card row" onclick="prodForm(gp('${p.id}'))"><span class="em">${p.e}</span><div class="sp"><b>${esc(p.name)}</b><small>${esc(p.bc) || "No barcode"} · ${m(p.price)}</small></div><div style="text-align:right"><span class="bg ${s[0]}">${s[1]}</span><small>${p.stock} units</small></div></div>`;
+              })
+              .join("")
+          : '<p class="mut c">No products found. Tap ＋ to add one.</p>';
+      }
+      function inv() {
+        return (
+          hd(
+            "Inventory",
+            '<button class="sm" onclick="scanInv()">📷</button><button class="sm" onclick="prodForm()">＋</button>',
+          ) +
+          `<input placeholder="Search name or barcode…" value="${esc(q)}" oninput="q=this.value;E('list').innerHTML=invList()"><div class="chips">${["All", "In Stock", "Low", "Out"].map((f) => `<button class="chip ${filt === f ? "on" : ""}" onclick="filt='${f}';render()">${f === "Out" ? "Out of stock" : f === "Low" ? "Low stock" : f}</button>`).join("")}</div><div id="list">${invList()}</div>`
+        );
+      }
+      function prodForm(p, bc) {
+        form(
+          p ? "Edit product" : "New product",
+          [
+            { k: "name", l: "Name", v: p?.name },
+            { k: "bc", l: "Barcode", t: "bc", v: p?.bc || bc || "" },
+            { k: "price", l: "Selling price", t: "number", v: p?.price },
+            { k: "cost", l: "Cost price", t: "number", v: p?.cost },
+            { k: "stock", l: "Stock quantity", t: "number", v: p?.stock ?? 0 },
+            { k: "min", l: "Low-stock alert at", t: "number", v: p?.min ?? 10 },
+          ],
+          "Save product",
+          (o) => {
+            if (!o.name.trim()) return "Name is required";
+            const d = {
+              name: o.name.trim(),
+              bc: o.bc.trim(),
+              price: +o.price || 0,
+              cost: +o.cost || 0,
+              stock: +o.stock || 0,
+              min: +o.min || 0,
+            };
+            if (d.bc && S.products.some((x) => x.bc === d.bc && x !== p))
+              return "That barcode belongs to another product";
+            p ? Object.assign(p, d) : S.products.push({ id: uid(), e: "📦", ...d });
+            save();
+            render();
+          },
+          p &&
+            (() =>
+              confirmDel("Delete this product?", () => {
+                S.products = S.products.filter((x) => x !== p);
+              })),
+        );
+      }
+      function scanInv() {
+        scan((c) => {
+          const p = byBc(c);
+          p ? prodForm(p) : prodForm(null, c);
+        });
+      }
+      const res = () => {
+        const l = S.products
+          .filter((p) => (p.name + " " + p.bc).toLowerCase().includes(q.toLowerCase()))
+          .slice(0, q ? 6 : 16);
+        return q
+          ? l
+              .map(
+                (p) =>
+                  `<div class="card row" onclick="pick('${p.id}')"><span class="em">${p.e}</span><div class="sp"><b>${esc(p.name)}</b><small>${m(p.price)} · ${p.stock} in stock</small></div></div>`,
+              )
+              .join("") || '<p class="mut c">No match</p>'
+          : `<div class="chips w">${l.map((p) => `<button class="chip" onclick="add('${p.id}')">${p.e} ${esc(p.name)}</button>`).join("")}</div>`;
+      };
+      function sale() {
+        return (
+          hd("New Sale", '<button class="sm" onclick="scanSale()">📷 Scan</button>') +
+          `<input id="sq" placeholder="Search or type a barcode…" value="${esc(q)}" oninput="q=this.value;E('res').innerHTML=res()" onkeydown="event.key==='Enter'&&hw(this.value)"><div id="res">${res()}</div><div id="cart">${cartHtml()}</div>`
+        );
+      }
+      function cartHtml() {
+        return `<div class="card">${
+          cart.length
+            ? cart
+                .map((c) => {
+                  const p = gp(c.pid);
+                  return `<div class="row ln"><span class="em">${p.e}</span><div class="sp"><b>${esc(p.name)}</b><small>${m(p.price)}</small></div><button class="q" onclick="qty('${p.id}',-1)">−</button><b>${c.qty}</b><button class="q" onclick="qty('${p.id}',1)">+</button></div>`;
+                })
+                .join("")
+            : '<p class="mut c">Cart is empty. Scan or tap a product.</p>'
+        }</div><div class="card row"><div class="sp"><small>Total · ${sum(cart, (c) => c.qty)} items</small><h2>${m(total())}</h2></div><button class="btn" style="width:auto;padding:12px 16px" ${cart.length ? "" : "disabled"} onclick="pay()">Proceed to Payment</button></div>`;
+      }
+      const refCart = () => {
+        const x = E("cart");
+        if (x) x.innerHTML = cartHtml();
+      };
+      function add(id) {
+        const p = gp(id),
+          c = cart.find((x) => x.pid === id),
+          n = (c ? c.qty : 0) + 1;
+        if (n > p.stock) return toast("Only " + p.stock + " in stock");
+        c ? (c.qty = n) : cart.push({ pid: id, qty: n });
+        refCart();
+      }
+      function qty(id, d) {
+        const c = cart.find((x) => x.pid === id),
+          n = c.qty + d;
+        if (n > gp(id).stock) return toast("Only " + gp(id).stock + " in stock");
+        n < 1 ? (cart = cart.filter((x) => x !== c)) : (c.qty = n);
+        refCart();
+      }
+      function pick(id) {
+        add(id);
+        q = "";
+        E("sq").value = "";
+        E("res").innerHTML = res();
+      }
+      function hw(c) {
+        const p = byBc(c.trim());
+        p ? pick(p.id) : 0;
+      }
+      function scanSale() {
+        scan((c) => {
+          const p = byBc(c);
+          if (p) {
+            add(p.id);
+            toast("Added " + p.name);
+          } else toast("No product with code " + c);
+        });
+      }
+      async function scan(cb) {
+        scb = cb;
+        const o = E("scn");
+        o.style.display = "flex";
+        o.innerHTML = `<video id="vid" playsinline muted></video><div class="fr"></div><div class="scbar"><p id="smsg" class="c" style="margin-bottom:10px">Point the camera at a barcode</p><div class="inl"><input id="mc" placeholder="Or type / scan a code" inputmode="numeric" onkeydown="event.key==='Enter'&&scdone(this.value.trim())"><button class="sm" onclick="scdone(E('mc').value.trim())">OK</button></div><button class="btn o" onclick="scx()">Close</button></div>`;
+        try {
+          if (!("BarcodeDetector" in window)) throw 0;
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+          });
+          const v = E("vid");
+          v.srcObject = stream;
+          await v.play();
+          const d = new BarcodeDetector();
+          tmr = setInterval(async () => {
+            try {
+              const r = await d.detect(v);
+              if (r[0]) scdone(r[0].rawValue);
+            } catch (e) {}
+          }, 400);
+        } catch (e) {
+          const s = E("smsg");
+          if (s)
+            s.textContent =
+              "Camera scanning isn’t available here. Type the code or use a Bluetooth/USB scanner.";
+        }
+      }
+      function scx() {
+        clearInterval(tmr);
+        stream && stream.getTracks().forEach((t) => t.stop());
+        stream = null;
+        const o = E("scn");
+        o.style.display = "none";
+        o.innerHTML = "";
+      }
+      function scdone(c) {
+        if (!c || !E("vid")) return;
+        scx();
+        scb(c);
+      }
+      function pay() {
+        pm = "Cash";
+        pc = "";
+        pp = "";
+        rc = "";
+        payUI();
+      }
+      function payUI() {
+        const t = total(),
+          tt = r2(t);
+        show(`<div class="sheet"><h2>Payment</h2><div class="seg">${["Cash", "Card", "Mobile", "Credit"].map((x) => `<button class="${pm === x ? "on" : ""}" onclick="pm='${x}';payUI()">${x}</button>`).join("")}</div><div class="card"><small>Total due</small><h2>${m(t)}</h2></div>
+${pm === "Cash" ? `<label>Amount received<input type="number" inputmode="decimal" value="${rc}" oninput="rc=this.value;E('chg').textContent=m(Math.max(0,(+rc||0)-${tt}))"></label><div class="chips">${[tt, 5, 10, 20].map((v, i) => `<button class="chip" onclick="rc='${v}';payUI()">${i ? m(v).replace(".00", "") : "Exact"}</button>`).join("")}</div><div class="card"><small>Change</small><h2 id="chg">${m(Math.max(0, (+rc || 0) - t))}</h2></div>` : ""}
+${pm === "Credit" ? `<label>Customer<select onchange="pc=this.value"><option value="">Select customer…</option>${S.customers.map((c) => `<option value="${c.id}"${pc === c.id ? " selected" : ""}>${esc(c.name)} (owes ${m(c.debt)})</option>`).join("")}</select></label><label>Paid now (optional)<input type="number" inputmode="decimal" value="${pp}" oninput="pp=this.value"></label><p class="mut" style="margin-bottom:10px">The unpaid balance is added to the customer’s debt.${S.customers.length ? "" : " Add a customer in Debts first."}</p>` : ""}
+<p id="err" class="err"></p><button class="btn" onclick="confirmSale()">Confirm Sale</button><button class="btn o mt" onclick="cm()">Cancel</button></div>`);
+      }
+      function confirmSale() {
+        const t = r2(total());
+        let paid = t,
+          cid = null;
+        if (pm === "Credit") {
+          if (!pc) return er("Select a customer for credit sales");
+          cid = pc;
+          paid = Math.min(t, +pp || 0);
+        } else if (pm === "Cash" && (+rc || 0) < t)
+          return er("Amount received is less than the total");
+        const items = cart.map((c) => {
+            const p = gp(c.pid);
+            p.stock -= c.qty;
+            return { pid: p.id, name: p.name, qty: c.qty, price: p.price, cost: p.cost };
+          }),
+          s = {
+            id: "SB" + String(S.n++).padStart(6, "0"),
+            d: Date.now(),
+            items,
+            total: t,
+            paid,
+            method: pm,
+            cid,
+          };
+        if (cid) gc(cid).debt = r2(gc(cid).debt + t - paid);
+        S.sales.unshift(s);
+        cart = [];
+        save();
+        render();
+        receipt(s);
+      }
+      function receipt(s) {
+        const c = s.cid && gc(s.cid);
+        show(
+          `<div class="sheet"><div class="c"><div class="ok">✓</div><h2>Sale successful</h2></div><div class="rc"><b>${esc(S.biz)}</b><small>Receipt ${s.id} · ${new Date(s.d).toLocaleString()}</small><br>${s.items.map((i) => `<div class="row"><span class="sp">${esc(i.name)} × ${i.qty}</span><span>${m(i.qty * i.price)}</span></div>`).join("")}<div class="row tot"><span class="sp">Total</span><span>${m(s.total)}</span></div><small>${s.method}${c ? " · " + esc(c.name) : ""}${s.total > s.paid ? " · Balance due " + m(s.total - s.paid) : ""}</small></div><div class="row"><button class="btn o" onclick="window.print()">Print</button><button class="btn" onclick="shr('${s.id}')">Share</button></div><button class="btn o mt" onclick="cm()">Done</button></div>`,
+        );
+      }
+      function shr(id) {
+        const s = S.sales.find((x) => x.id === id),
+          t =
+            `${S.biz} · Receipt ${s.id}\n` +
+            s.items.map((i) => `${i.name} × ${i.qty}  ${m(i.qty * i.price)}`).join("\n") +
+            `\nTotal ${m(s.total)}`;
+        navigator.share
+          ? navigator.share({ text: t }).catch(() => {})
+          : navigator.clipboard &&
+            navigator.clipboard.writeText(t).then(() => toast("Receipt copied"));
+      }
+      function cus() {
+        const L = S.customers.slice().sort((a, b) => b.debt - a.debt);
+        return (
+          hd(
+            "Customers & Debts",
+            '<button class="sm" onclick="partyForm(\'customers\')">＋</button>',
+          ) +
+          `<div class="card hero"><small>Total owed to you</small><h1>${m(sum(L, (c) => c.debt))}</h1></div>` +
+          (L.length
+            ? L.map(
+                (c) =>
+                  `<div class="card row" onclick="custView('${c.id}')"><span class="av">${esc(c.name[0] || "?")}</span><div class="sp"><b>${esc(c.name)}</b><small>${esc(c.phone)}</small></div><b class="${c.debt > 0 ? "neg" : "pos"}">${c.debt > 0 ? m(c.debt) : "Paid up"}</b></div>`,
+              ).join("")
+            : '<p class="mut c">No customers yet. Tap ＋ to add one.</p>')
+        );
+      }
+      function custView(id) {
+        const c = gc(id),
+          h = [
+            ...S.sales
+              .filter((s) => s.cid === id && s.total > s.paid)
+              .map((s) => ({ d: s.d, t: "Credit sale", a: s.total - s.paid })),
+            ...S.pays.filter((p) => p.cid === id).map((p) => ({ d: p.d, t: "Payment", a: -p.amt })),
+          ]
+            .sort((a, b) => b.d - a.d)
+            .slice(0, 6);
+        show(
+          `<div class="sheet"><h2>${esc(c.name)}</h2><p class="mut">${esc(c.phone)}</p><div class="card"><small>Balance owed</small><h2 class="${c.debt > 0 ? "neg" : "pos"}">${m(c.debt)}</h2></div>${h.map((x) => `<div class="row ln"><span class="sp">${fd(x.d)} · ${x.t}</span><b class="${x.a > 0 ? "neg" : "pos"}">${x.a > 0 ? "+" : "−"}${m(Math.abs(x.a))}</b></div>`).join("")}<button class="btn" style="margin-top:12px" onclick="payDebt('${id}')">Record payment</button><div class="row mt"><button class="btn o" onclick="addDebt('${id}')">Add debt</button><button class="btn o" onclick="partyForm('customers','${id}')">Edit</button></div></div>`,
+        );
+      }
+      function payDebt(id) {
+        const c = gc(id);
+        form(
+          "Record payment",
+          [{ k: "a", l: "Amount received", t: "number", v: c.debt }],
+          "Save payment",
+          (o) => {
+            const a = +o.a;
+            if (!(a > 0)) return "Enter an amount";
+            if (a > c.debt) return "That is more than the balance owed";
+            c.debt = r2(c.debt - a);
+            S.pays.push({ id: uid(), d: Date.now(), cid: id, amt: a });
+            save();
+            render();
+          },
+        );
+      }
+      function addDebt(id) {
+        const c = gc(id);
+        form(
+          "Add debt",
+          [{ k: "a", l: "Amount owed" }].map((x) => ({ ...x, t: "number" })),
+          "Add debt",
+          (o) => {
+            if (!(+o.a > 0)) return "Enter an amount";
+            c.debt = r2(c.debt + +o.a);
+            save();
+            render();
+          },
+        );
+      }
+      function partyForm(k, id) {
+        const a = S[k],
+          x = id && a.find((y) => y.id === id),
+          cu = k === "customers";
+        form(
+          x ? "Edit " + (cu ? "customer" : "supplier") : "New " + (cu ? "customer" : "supplier"),
+          [
+            { k: "name", l: "Name", v: x?.name },
+            { k: "phone", l: "Phone", t: "tel", v: x?.phone },
+          ],
+          "Save",
+          (o) => {
+            if (!o.name.trim()) return "Name is required";
+            const d = { name: o.name.trim(), phone: o.phone.trim() };
+            x ? Object.assign(x, d) : a.push({ id: uid(), ...d, [cu ? "debt" : "owed"]: 0 });
+            save();
+            render();
+          },
+          x &&
+            (() =>
+              confirmDel("Delete this record?", () => {
+                S[k] = a.filter((y) => y !== x);
+              })),
+        );
+      }
+      function sup() {
+        return (
+          hd("Suppliers", '<button class="sm" onclick="partyForm(\'suppliers\')">＋</button>') +
+          `<div class="card hero"><small>You owe suppliers</small><h1>${m(sum(S.suppliers, (s) => s.owed))}</h1></div>` +
+          (S.suppliers.length
+            ? S.suppliers
+                .map(
+                  (s) =>
+                    `<div class="card row" onclick="supView('${s.id}')"><span class="av">${esc(s.name[0] || "?")}</span><div class="sp"><b>${esc(s.name)}</b><small>${esc(s.phone)}</small></div><b class="${s.owed > 0 ? "neg" : "pos"}">${s.owed > 0 ? m(s.owed) : "Settled"}</b></div>`,
+                )
+                .join("")
+            : '<p class="mut c">No suppliers yet. Tap ＋ to add one.</p>')
+        );
+      }
+      function supView(id) {
+        const s = gs(id),
+          h = S.buys
+            .filter((b) => b.sid === id)
+            .sort((a, b) => b.d - a.d)
+            .slice(0, 5);
+        show(
+          `<div class="sheet"><h2>${esc(s.name)}</h2><p class="mut">${esc(s.phone)}</p><div class="card"><small>You owe</small><h2 class="${s.owed > 0 ? "neg" : "pos"}">${m(s.owed)}</h2></div>${h.map((b) => `<div class="row ln"><span class="sp">${fd(b.d)} · ${esc((gp(b.pid) || {}).name || "Item")} × ${b.qty}</span><b>${m(b.qty * b.cost)}</b></div>`).join("")}<button class="btn" style="margin-top:12px" onclick="buyForm('${id}')">Buy stock</button><div class="row mt"><button class="btn o" onclick="paySup('${id}')">Pay supplier</button><button class="btn o" onclick="partyForm('suppliers','${id}')">Edit</button></div></div>`,
+        );
+      }
+      function buyForm(id) {
+        const s = gs(id);
+        if (!S.products.length) return toast("Add a product first");
+        form(
+          "Buy stock from " + esc(s.name),
+          [
+            {
+              k: "p",
+              l: "Product",
+              t: "sel",
+              o: S.products.map((p) => [p.id, p.name]),
+              v: S.products[0].id,
+            },
+            { k: "n", l: "Quantity", t: "number" },
+            { k: "c", l: "Unit cost", t: "number", v: S.products[0].cost },
+            { k: "x", l: "Paid now", t: "number", v: 0 },
+          ],
+          "Save purchase",
+          (o) => {
+            const p = gp(o.p),
+              n = +o.n,
+              c = +o.c,
+              x = +o.x || 0;
+            if (!(n > 0) || !(c >= 0) || o.c === "") return "Enter a quantity and unit cost";
+            const tot = r2(n * c);
+            p.stock += n;
+            p.cost = c;
+            s.owed = r2(s.owed + Math.max(0, tot - x));
+            S.buys.push({
+              id: uid(),
+              d: Date.now(),
+              sid: id,
+              pid: p.id,
+              qty: n,
+              cost: c,
+              paid: Math.min(x, tot),
+            });
+            save();
+            render();
+          },
+        );
+      }
+      function paySup(id) {
+        const s = gs(id);
+        form(
+          "Pay supplier",
+          [{ k: "a", l: "Amount paid", t: "number", v: s.owed }],
+          "Save payment",
+          (o) => {
+            const a = +o.a;
+            if (!(a > 0)) return "Enter an amount";
+            if (a > s.owed) return "That is more than you owe";
+            s.owed = r2(s.owed - a);
+            save();
+            render();
+          },
+        );
+      }
+      function exp() {
+        const L = S.exp.slice().sort((a, b) => b.d - a.d),
+          mk = (d) => {
+            const x = new Date(d);
+            return x.getFullYear() * 12 + x.getMonth();
+          };
+        return (
+          hd("Expenses", '<button class="sm" onclick="expForm()">＋</button>') +
+          `<div class="card hero"><small>This month</small><h1>${m(
+            sum(
+              L.filter((e) => mk(e.d) === mk(Date.now())),
+              (e) => e.amt,
+            ),
+          )}</h1></div>` +
+          (L.length
+            ? '<small style="margin-bottom:8px">Tap an expense to delete it.</small>'
+            : '<p class="mut c">No expenses yet. Tap ＋ to add one.</p>') +
+          L.map(
+            (e) =>
+              `<div class="card row" onclick="confirmDel('Delete this expense?',()=>{S.exp=S.exp.filter(x=>x.id==='${e.id}'?0:1)})"><div class="sp"><b>${esc(e.cat)}</b><small>${fd(e.d)}${e.note ? " · " + esc(e.note) : ""}</small></div><b>${m(e.amt)}</b></div>`,
+          ).join("")
+        );
+      }
+      function expForm() {
+        form(
+          "Add expense",
+          [
+            {
+              k: "c",
+              l: "Category",
+              t: "sel",
+              o: [
+                "Rent",
+                "Transport",
+                "Electricity",
+                "Phone & Internet",
+                "Salaries",
+                "Stock purchase",
+                "Other",
+              ].map((x) => [x, x]),
+              v: "Other",
+            },
+            { k: "a", l: "Amount", t: "number" },
+            { k: "n", l: "Note (optional)" },
+          ],
+          "Save expense",
+          (o) => {
+            if (!(+o.a > 0)) return "Enter an amount";
+            S.exp.push({ id: uid(), d: Date.now(), cat: o.c, amt: +o.a, note: o.n.trim() });
+            save();
+            render();
+          },
+        );
+      }
+      function rep() {
+        const s0 = per === 1 ? new Date().setHours(0, 0, 0, 0) : Date.now() - per * 864e5,
+          ss = S.sales.filter((s) => s.d >= s0),
+          ex = sum(
+            S.exp.filter((e) => e.d >= s0),
+            (e) => e.amt,
+          ),
+          rev = sum(ss, (s) => s.total),
+          gr = sum(ss, gm),
+          tp = {};
+        ss.forEach((s) => s.items.forEach((i) => (tp[i.name] = (tp[i.name] || 0) + i.qty)));
+        const tl = Object.entries(tp)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5),
+          mx = tl[0] ? tl[0][1] : 1,
+          ds = [...Array(7)].map((_, i) => {
+            const d = new Date();
+            d.setDate(d.getDate() - 6 + i);
+            return [
+              d.toLocaleDateString(undefined, { weekday: "short" }).slice(0, 2),
+              sum(
+                S.sales.filter((s) => day(s.d) === d.toDateString()),
+                (s) => s.total,
+              ),
+            ];
+          }),
+          dm = Math.max(1, ...ds.map((x) => x[1]));
+        return (
+          hd("Reports") +
+          `<div class="seg">${[
+            [1, "Today"],
+            [7, "7 days"],
+            [30, "30 days"],
+          ]
+            .map(
+              ([n, l]) =>
+                `<button class="${per === n ? "on" : ""}" onclick="per=${n};render()">${l}</button>`,
+            )
+            .join("")}</div>
+<div class="g2"><div class="card"><small>Revenue</small><h2>${m(rev)}</h2></div><div class="card"><small>Expenses</small><h2>${m(ex)}</h2></div><div class="card"><small>Gross profit</small><h2>${m(gr)}</h2></div><div class="card hero"><small>Net profit</small><h2>${m(gr - ex)}</h2></div></div>
+<h3>Sales, last 7 days</h3><div class="card bars">${ds.map(([l, v]) => `<div><i style="height:${Math.round((v / dm) * 80)}px"></i>${l}</div>`).join("")}</div>
+<h3>Top selling products</h3><div class="card">${tl.length ? tl.map(([n, v]) => `<div style="margin-bottom:10px"><div class="row"><span class="sp">${esc(n)}</span><b>${v} sold</b></div><div class="pb"><i style="width:${(v / mx) * 100}%"></i></div></div>`).join("") : '<p class="mut">No sales in this period.</p>'}</div>`
+        );
+      }
+      const lk = (i, l, f) =>
+        `<div class="card row" onclick="${f}"><span class="em">${i}</span><b class="sp">${l}</b><span class="mut">›</span></div>`;
+      function more() {
+        return (
+          hd("More") +
+          lk("🛍️", "Suppliers", "go('sup')") +
+          lk("🧾", "Expenses", "go('exp')") +
+          lk("📊", "Reports & profit/loss", "go('rep')") +
+          lk("🔔", "Low stock alerts", "go('inv','Low')") +
+          lk("⚙️", "Business settings", "bizForm()") +
+          lk("💾", "Backup & restore", "backup()") +
+          lk("🗑️", "Clear demo data", "wipe()") +
+          lk("🚪", "Log out", "logout()")
+        );
+      }
+      function bizForm() {
+        form(
+          "Business settings",
+          [
+            { k: "b", l: "Business name", v: S.biz },
+            { k: "c", l: "Currency symbol", v: S.cur },
+          ],
+          "Save settings",
+          (o) => {
+            S.biz = o.b.trim() || S.biz;
+            S.cur = o.c.trim() || "$";
+            save();
+            render();
+          },
+        );
+      }
+      function backup() {
+        form(
+          "Backup & restore",
+          [
+            {
+              k: "j",
+              l: "Copy this text to back up. Paste a saved backup here to restore it.",
+              t: "ta",
+              v: JSON.stringify(S),
+            },
+          ],
+          "Restore from text",
+          (o) => {
+            try {
+              const d = JSON.parse(o.j);
+              if (!d.products) throw 0;
+              S = d;
+              save();
+              render();
+            } catch (e) {
+              return "That backup text is not valid";
+            }
+          },
+        );
+      }
+      function wipe() {
+        form("Clear all products, customers, sales and expenses?", [], "Clear data", () => {
+          Object.assign(S, {
+            products: [],
+            customers: [],
+            suppliers: [],
+            sales: [],
+            exp: [],
+            buys: [],
+            pays: [],
+          });
+          save();
+          render();
+        });
+      }
+      const confirmDel = (t, fn) =>
+        form(t, [], "Yes, delete", () => {
+          fn();
+          save();
+          render();
+        });
+      const fld = (x) =>
+        `<label>${x.l}${x.t === "ta" ? `<textarea id="f_${x.k}" rows="6">${esc(x.v)}</textarea>` : x.t === "sel" ? `<select id="f_${x.k}">${x.o.map(([v, l]) => `<option value="${esc(v)}"${v == x.v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>` : `<span class="inl"><input id="f_${x.k}" type="${x.t === "bc" ? "text" : x.t || "text"}" ${x.t === "number" ? 'step="any" inputmode="decimal"' : ""} value="${esc(x.v)}">${x.t === "bc" ? `<button type="button" class="sm" onclick="scan(c=>E('f_${x.k}').value=c)">📷</button>` : ""}</span>`}</label>`;
+      function form(t, f, lab, cb, del) {
+        ff = f;
+        fcb = cb;
+        fdel = del;
+        show(
+          `<div class="sheet"><h2>${t}</h2>${f.map(fld).join("")}<p id="err" class="err"></p><button class="btn" onclick="fsub()">${lab}</button>${del ? '<button class="btn r mt" onclick="fdel()">Delete</button>' : ""}<button class="btn o mt" onclick="cm()">Cancel</button></div>`,
+        );
+      }
+      function fsub() {
+        const o = {};
+        ff.forEach((x) => (o[x.k] = E("f_" + x.k).value));
+        const r = fcb(o);
+        if (r) {
+          er(r);
+          return;
+        }
+        cm();
+      }
+      function load() {
+        try {
+          S = JSON.parse(ls.get(K));
+        } catch (e) {
+          S = null;
+        }
+        if (!S || !S.products) S = seed();
+      }
+      load();
+      if (S.user && ls.get("sb_ok") === "1") auth = true;
+      E("modal").onclick = (e) => {
+        if (e.target.id === "modal") cm();
+      };
+      render();
+    </script>
+  </body>
+</html>
